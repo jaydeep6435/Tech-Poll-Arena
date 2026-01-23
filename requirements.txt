@@ -1,0 +1,7 @@
+Django>=5.2,<6
+python-dotenv>=1.0
+whitenoise>=6.6
+# Parse DATABASE_URL (Supabase / Postgres)
+dj-database-url>=2.2
+# Postgres driver
+psycopg[binary]>=3.2

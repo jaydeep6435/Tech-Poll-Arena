@@ -1,0 +1,144 @@
+/* Homepage styles for the Polls index */
+
+:root {
+    --bg-1: #6d49c3;
+    --bg-2: #a855f7;
+    --bg-3: #22d3ee;
+    --bg-4: #fb7185;
+
+    --text-dark: #0f172a;
+    --card-blue: #1e40af;
+}
+
+/* Make sure the gradient covers the whole page (prevents white showing on scroll) */
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3), var(--bg-4));
+    background-size: 400% 400%;
+    animation: pollsGradientShift 16s ease infinite;
+    overscroll-behavior-y: none;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+@keyframes pollsGradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html,
+    body {
+        animation: none;
+    }
+}
+
+/* Polls container */
+.polls-container {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 2rem 1rem 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    background: transparent;
+}
+
+/* App title */
+.app-title {
+    font-size: 3rem;
+    font-weight: 800;
+    color: rgba(15, 23, 42, 0.9);
+    margin: 0 0 3rem;
+    text-align: center;
+}
+
+/* Questions list container */
+.questions-list {
+    width: 100%;
+    max-width: 760px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.7rem;
+    align-items: center;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Individual question item card */
+.question-item {
+    background-color: var(--card-blue);
+    border: none;
+    border-radius: 0.75rem;
+    padding: 1.25rem 1.5rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.12), 0 2px 4px -1px rgba(0, 0, 0, 0.08);
+    width: 100%;
+}
+
+.question-item:hover {
+    background-color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px -18px rgba(0, 0, 0, 0.35);
+}
+
+.question-item:active {
+    transform: translateY(0);
+}
+
+/* Question link text */
+.question-link {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    text-decoration: none;
+    display: block;
+}
+
+.question-item:hover .question-link {
+    color: var(--text-dark);
+}
+
+/* Style for "No polls available" message */
+.no-polls {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.125rem;
+    margin: 2rem 0;
+    text-align: center;
+}
+
+/* Mobile responsive styles */
+@media (max-width: 640px) {
+    .app-title {
+        font-size: 2.3rem;
+        margin-bottom: 2rem;
+    }
+
+    .polls-container {
+        padding: 1.25rem 0.75rem 2rem;
+    }
+
+    .question-item {
+        padding: 1rem 1.25rem;
+    }
+
+    .question-link {
+        font-size: 1rem;
+    }
+}

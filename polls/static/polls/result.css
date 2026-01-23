@@ -1,0 +1,368 @@
+/* Poll Results Animated CSS - For Django Template */
+/* Add this CSS file to your Django project's static/css/ folder */
+
+/* Import Google Fonts for better typography */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body with animated gradient background */
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, 
+        #8B5CF6 0%, 
+        #A855F7 25%, 
+        #C084FC 50%, 
+        #E879F9 75%, 
+        #F472B6 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 8s ease infinite;
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding: 20px;
+    color: white;
+}
+
+/* Animated gradient background */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Floating particles background */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.1) 2px, transparent 2px),
+        radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+        radial-gradient(circle at 40% 70%, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px, 80px 80px, 60px 60px;
+    animation: float 20s ease-in-out infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    33% { transform: translateY(-20px) rotate(120deg); }
+    66% { transform: translateY(-10px) rotate(240deg); }
+}
+
+/* Container for poll results */
+.poll-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 40px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Question title styling */
+h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 4rem;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    animation: fadeInDown 0.8s ease-out;
+    background: linear-gradient(45deg, #ffffff, #f0f0f0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Poll results list */
+ul {
+    list-style: none;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto 3rem auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 0 20px;
+}
+
+/* Individual poll result item */
+li {
+    position: relative;
+    padding: 2rem 3rem;
+    border-radius: 1.5rem;
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    animation: slideInUp 0.6s ease-out forwards;
+    opacity: 0;
+    transform: translateY(30px);
+    overflow: hidden;
+    cursor: pointer;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Staggered animation for each list item */
+li:nth-child(1) {
+    animation-delay: 0.1s;
+    background: linear-gradient(135deg, #10B981 0%, rgba(16, 185, 129, 0.8) 100%);
+    box-shadow: 0 8px 32px rgba(16, 185, 129, 0.3);
+}
+
+li:nth-child(2) {
+    animation-delay: 0.2s;
+    background: linear-gradient(135deg, #3B82F6 0%, rgba(59, 130, 246, 0.8) 100%);
+    box-shadow: 0 8px 32px rgba(59, 130, 246, 0.3);
+}
+
+li:nth-child(3) {
+    animation-delay: 0.3s;
+    background: linear-gradient(135deg, #F59E0B 0%, rgba(245, 158, 11, 0.8) 100%);
+    box-shadow: 0 8px 32px rgba(245, 158, 11, 0.3);
+}
+
+li:nth-child(4) {
+    animation-delay: 0.4s;
+    background: linear-gradient(135deg, #EF4444 0%, rgba(239, 68, 68, 0.8) 100%);
+    box-shadow: 0 8px 32px rgba(239, 68, 68, 0.3);
+}
+
+li:nth-child(n+5) {
+    animation-delay: 0.5s;
+    background: linear-gradient(135deg, #8B5CF6 0%, rgba(139, 92, 246, 0.8) 100%);
+    box-shadow: 0 8px 32px rgba(139, 92, 246, 0.3);
+}
+
+/* Hover effects for poll items */
+li:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Choice text styling */
+li::before {
+    content: attr(data-choice);
+    font-size: 1.125rem;
+    font-weight: 600;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    position: absolute;
+    left: 3rem;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Vote count styling */
+li::after {
+    content: attr(data-votes);
+    position: absolute;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Progress bar for vote percentage */
+li .vote-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 0 0 1rem 1rem;
+    animation: fillBar 1.5s ease-out 0.8s forwards;
+    width: 0%;
+}
+
+/* Vote another question container */
+p {
+    text-align: center;
+    width: 100%;
+}
+
+/* Vote another question link */
+p a {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    animation: bounceIn 0.8s ease-out 0.6s both;
+}
+
+p a:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Animations */
+@keyframes fadeInDown {
+    0% {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fillBar {
+    0% {
+        width: 0%;
+    }
+    100% {
+        width: var(--bar-width, 0%);
+    }
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+    .poll-container {
+        max-width: 900px;
+        padding: 50px 30px;
+    }
+    
+    h1 {
+        font-size: 3.5rem;
+        margin-bottom: 3.5rem;
+    }
+    
+    li {
+        padding: 1.8rem 2.5rem;
+        min-height: 75px;
+    }
+    
+    li::before {
+        font-size: 1.1rem;
+    }
+    
+    li::after {
+        font-size: 1.4rem;
+        right: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+    
+    .poll-container {
+        max-width: 100%;
+        padding: 40px 20px;
+    }
+    
+    h1 {
+        font-size: 2.5rem;
+        margin-bottom: 3rem;
+    }
+    
+    li {
+        padding: 1.5rem 2rem;
+        min-height: 70px;
+    }
+    
+    li::before {
+        font-size: 1rem;
+    }
+    
+    li::after {
+        font-size: 1.3rem;
+        right: 2rem;
+    }
+    
+    p a {
+        padding: 0.9rem 1.8rem;
+        font-size: 1.05rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .poll-container {
+        padding: 30px 15px;
+    }
+    
+    h1 {
+        font-size: 2rem;
+        margin-bottom: 2.5rem;
+    }
+    
+    li {
+        padding: 1.2rem 1.5rem;
+        min-height: 65px;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    li::before {
+        font-size: 0.95rem;
+    }
+    
+    li::after {
+        position: absolute;
+        right: 1.5rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 1.1rem;
+    }
+    
+    p a {
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+    }
+}

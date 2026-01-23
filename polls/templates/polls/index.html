@@ -1,0 +1,58 @@
+{% comment%}
+<html>
+<head>
+    polls app
+    
+</head>
+{% load static %}
+<link rel="stylesheet" href="{% static "polls/index.css"%}">
+<body>
+    {% if latest_ques_list %}
+    <ul>
+    {% for question in latest_ques_list %}
+        {% comment "" %}<li><a href="/polls/{{ question.id }}/">{{ question.ques_txt }}</a></li> {% endcomment %}
+        {% comment "" %} <li><a href="/{{question.id}}/">{{question.ques_txt}}</li>  {% endcomment %} 
+{% comment "" %}       
+        <li><a href={% url 'polls:details' question.id%}> {{question.ques_txt}} </li>
+
+    {% endfor %}
+    </ul>
+    {% else %}
+         <p>No polls are available.</p>
+    {% endif %}
+</body>
+</head>
+</html>
+ {% endcomment %} 
+
+
+<!-- In your index.html template -->
+<!-- In your index.html template -->
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" type="text/css" href="{% static 'polls/index.css' %}">
+    <title>Polls App</title>
+</head>
+<body>
+    <div class="polls-container">
+        <h1 class="app-title">Polls App</h1>
+        
+        {% if latest_ques_list %}
+            <ul class="questions-list">
+            {% for question in latest_ques_list %}
+                <li class="question-item">
+                <a href="{% url 'polls:details' question.id %}" class="question-link">{{ question.ques_txt }} 
+                
+                </a>
+                </li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p class="no-polls">No polls are available.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
+

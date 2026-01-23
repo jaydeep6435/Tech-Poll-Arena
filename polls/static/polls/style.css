@@ -1,0 +1,16 @@
+li a{
+    color: green;
+
+
+}
+body{
+    color : violet;
+    background: url(" ") no-repeat;
+    background-repeat: no-repeat;
+    background-position: center ;
+    background-attachment: fixed; /* optional: keeps image fixed on scroll */
+    background-size: contain; 
+}
+
+
+

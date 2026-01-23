@@ -1,0 +1,47 @@
+{% load static %}
+<html>
+    <head>
+        <title> Results </title>
+        <link rel="stylesheet" type="text/css" href="{% static 'polls/result.css' %}">
+    </head>
+    <body>
+        <h1> {{question.ques_txt}}</h1>
+        <ul>
+            {% for choice in question.choice_set.all %}
+                <li> {{choice.choice_txt}} -- {{choice.votes}} vote{{choice.votes|pluralize}} </li>
+            {% endfor%}
+        </ul>
+        <p><a href="{% url 'polls:index' %}"> wanna votes for another question </p>
+    </body>
+</html>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const choices = document.querySelectorAll('li');
+    const totalVotes = {{ total_votes|default:0 }};
+
+    choices.forEach(choice => {
+        const originalText = choice.textContent.trim();
+        const match = originalText.match(/^(.+?)\s*--\s*(\d+)\s*votes?/);
+        
+        if (match) {
+            const choiceText = match[1].trim();
+            const votes = parseInt(match[2]);
+            const percentage = totalVotes > 0 ? Math.round((votes / totalVotes) * 100) : 0;
+
+            // Set data attributes for CSS pseudo-elements
+            choice.setAttribute('data-choice', choiceText);
+            choice.setAttribute('data-votes', votes + ' votes');
+            
+            // Clear the original text content
+            choice.textContent = '';
+            
+            // Create and add the progress bar
+            const bar = document.createElement('div');
+            bar.className = 'vote-bar';
+            bar.style.setProperty('--bar-width', percentage + '%');
+            choice.appendChild(bar);
+        }
+    });
+});
+</script>
+

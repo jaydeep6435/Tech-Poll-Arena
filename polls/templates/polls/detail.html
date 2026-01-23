@@ -1,0 +1,180 @@
+{% comment %}
+{% load static %}
+<!DOCTYPE html>
+
+<html>
+<head>
+    <link rel="stylesheet" type="text/css" href="{% static 'polls/details.css' %}">
+    <title>Details App</title>
+</head>
+    <body>
+        <form action="{% url "polls:vote" question.id%}" method="POST">
+            {% csrf_token %}  
+            <fieldset>
+                <legend> <h1> {{ question.ques_txt }} </h1> </legend>
+                {% if error_message %}
+                    <p> <strong> {{error_message}} </strong> </p>
+                {% endif %}
+                {% for choice in question.choice_set.all %}
+                <div class="choice-item">
+                <input type="radio" name="choice" id="choice{{ forloop.counter }}" value="{{ choice.id }}">
+                <label for="choice{{ forloop.counter }}">{{ choice.choice_txt }}</label>
+                </div>       
+
+                {% endfor %}
+            </fieldset>
+            <br>
+            <input type="submit" value="vote">
+
+            
+        </form>
+        <p><a href="{% url 'polls:details' question.id %}"> vote again? </p>
+        <p><a href="{% url 'polls:index' %}"> home </p>
+
+
+    </body>
+</html>
+{% endcomment %}
+
+{% comment %}
+<!DOCTYPE html>
+
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voting Page</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'polls/details.css' %}">
+</head>
+<body>
+    <div class="container">
+        <!-- Main Title -->
+        <div class="title-section">
+            <h1 class="main-title">what's up?</h1>
+        </div>
+
+        <!-- Voting Form -->
+        <form class="voting-form" id="votingForm">
+            <div class="vote-option">
+                <input type="radio" id="all-good" name="vote" value="all-good">
+                <label for="all-good" class="vote-card">
+                    <div class="radio-custom"></div>
+                    <span class="vote-text">all good</span>
+                </label>
+            </div>
+
+            <div class="vote-option">
+                <input type="radio" id="just-chilling" name="vote" value="just-chilling">
+                <label for="just-chilling" class="vote-card">
+                    <div class="radio-custom"></div>
+                    <span class="vote-text">just chilling</span>
+                </label>
+            </div>
+
+            <div class="vote-option">
+                <input type="radio" id="nothing-better" name="vote" value="nothing-better">
+                <label for="nothing-better" class="vote-card">
+                    <div class="radio-custom"></div>
+                    <span class="vote-text">nothing better</span>
+                </label>
+            </div>
+
+            <div class="vote-option">
+                <input type="radio" id="nothing-better-2" name="vote" value="nothing-better-2">
+                <label for="nothing-better-2" class="vote-card">
+                    <div class="radio-custom"></div>
+                    <span class="vote-text">nothing better</span>
+                </label>
+            </div>
+
+            <!-- Vote Button -->
+            <div class="button-section">
+                <button type="submit" class="vote-btn" id="voteBtn">Vote</button>
+            </div>
+        </form>
+
+        <!-- Thank You Message (Hidden initially) -->
+        <div class="thank-you-section" id="thankYouSection" style="display: none;">
+            <p class="thank-you-text">Thank you for voting!</p>
+            <div class="action-buttons">
+                <button class="small-btn" id="voteAgainBtn">vote again?</button>
+                <button class="small-btn" id="homeBtn">home</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple JavaScript for form functionality
+        const form = document.getElementById('votingForm');
+        const thankYouSection = document.getElementById('thankYouSection');
+        const voteAgainBtn = document.getElementById('voteAgainBtn');
+        const homeBtn = document.getElementById('homeBtn');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const selectedOption = document.querySelector('input[name="vote"]:checked');
+            
+            if (!selectedOption) {
+                alert('Please select an option to vote!');
+                return;
+            }
+
+            // Hide form and show thank you message
+            form.style.display = 'none';
+            thankYouSection.style.display = 'block';
+        });
+
+        voteAgainBtn.addEventListener('click', function() {
+            // Reset form and show it again
+            form.reset();
+            form.style.display = 'block';
+            thankYouSection.style.display = 'none';
+        });
+
+        homeBtn.addEventListener('click', function() {
+            window.location.href = '/';
+        });
+    </script>
+</body>
+</html>
+{% endcomment %}
+
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ question.question_txt }} - Voting Polls</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'polls/details.css' %}">
+</head>
+<body>
+    <div class="container">
+        <form action="{% url 'polls:vote' question.id %}" method="post">
+            {% csrf_token %}
+            <fieldset>
+                <legend>{{ question.question_txt }}</legend>
+                
+                {% if error_message %}
+                    <p class="error-message">{{ error_message }}</p>
+                {% endif %}
+                
+                {% for choice in question.choice_set.all %}
+                    <div class="choice-item">
+                        <input type="radio" name="choice" id="choice{{ forloop.counter }}" value="{{ choice.id }}">
+                        <label for="choice{{ forloop.counter }}">{{ choice.choice_txt }}</label>
+                    </div>
+                {% endfor %}
+            </fieldset>
+
+            <div class="button-container">
+                <button type="submit" class="submit-btn">Submit Vote</button>
+                <a href="{% url 'polls:details' question.id  %}" class="nav-link">Vote Again</a>
+                <a href="{% url 'polls:index' %}" class="nav-link">Home</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
