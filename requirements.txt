@@ -5,3 +5,6 @@ whitenoise>=6.6
 dj-database-url>=2.2
 # Postgres driver
 psycopg[binary]>=3.2
+
+# Supabase API client (optional; used if you want Auth/Storage/Realtime via API)
+supabase>=2.3

@@ -7,16 +7,28 @@
    - `./.venv/Scripts/pip install -r requirements.txt` (Windows)
 2. Create `.env` from `.env.example`.
 3. Run migrations:
-   - `python manage.py migrate`
+   - Recommended (ensures correct venv): `powershell -ExecutionPolicy Bypass -File ./scripts/manage.ps1 migrate`
+   - Or directly: `D:/jay_pro/.venv/Scripts/python.exe manage.py migrate`
 4. Start server:
-   - `python manage.py runserver`
+   - `powershell -ExecutionPolicy Bypass -File ./scripts/manage.ps1 runserver`
 
 ## Supabase (Postgres)
 
 - Create a Supabase project → Settings → Database → Connection string.
 - Set `DATABASE_URL` (include `?sslmode=require`).
 - Run migrations against Supabase from your machine:
-  - `python manage.py migrate`
+   - Recommended: `powershell -ExecutionPolicy Bypass -File ./scripts/manage.ps1 migrate`
+
+### Security (rotate leaked keys)
+
+If you shared keys publicly (chat, GitHub, etc.), rotate them in Supabase:
+
+- Supabase Dashboard → Project Settings → API:
+   - Regenerate/roll the JWT secret (this regenerates anon/service role keys)
+   - Update your environment variables (`SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` if you use it)
+- If you shared the DB password, also reset it:
+   - Project Settings → Database → Reset database password
+   - Update `DATABASE_URL` (or `SUPABASE_DB_PASSWORD`)
 
 ## Deploy to Vercel
 

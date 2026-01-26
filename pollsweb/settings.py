@@ -11,6 +11,8 @@ https://docs.djangoproject.com/en/5.1/ref/settings/
 """
 
 import os
+import re
+from urllib.parse import quote_plus, urlsplit, urlunsplit
 
 import dj_database_url
 from dotenv import load_dotenv
@@ -37,6 +39,14 @@ DEBUG = os.getenv("DEBUG", "0") == "1"
 
 _allowed_hosts_raw = os.getenv("ALLOWED_HOSTS", "127.0.0.1,localhost")
 ALLOWED_HOSTS = [h.strip() for h in _allowed_hosts_raw.split(",") if h.strip()]
+
+# Vercel sets VERCEL_URL like: "your-project.vercel.app" (no scheme).
+_vercel_url = os.getenv("VERCEL_URL", "").strip()
+if _vercel_url:
+    if _vercel_url not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(_vercel_url)
+    if ".vercel.app" not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(".vercel.app")
 
 
 # Application definition
@@ -87,14 +97,71 @@ WSGI_APPLICATION = 'pollsweb.wsgi.application'
 # https://docs.djangoproject.com/en/5.1/ref/settings/#databases
 
 DATABASE_URL = os.getenv("DATABASE_URL")
+
+# Optional: configure Supabase Postgres without embedding the password in DATABASE_URL.
+_supabase_db_password = os.getenv("SUPABASE_DB_PASSWORD")
+if not DATABASE_URL and _supabase_db_password:
+    _supabase_db_user = os.getenv("SUPABASE_DB_USER", "postgres")
+    _supabase_db_host = os.getenv("SUPABASE_DB_HOST", "db.frzjdlmsqaqyzeuysmmr.supabase.co")
+    _supabase_db_port = os.getenv("SUPABASE_DB_PORT", "5432")
+    _supabase_db_name = os.getenv("SUPABASE_DB_NAME", "postgres")
+
+    DATABASE_URL = (
+        f"postgresql://{_supabase_db_user}:{quote_plus(_supabase_db_password)}"
+        f"@{_supabase_db_host}:{_supabase_db_port}/{_supabase_db_name}?sslmode=require"
+    )
+
 if DATABASE_URL:
-    DATABASES = {
-        "default": dj_database_url.parse(
+    def _normalize_database_url(database_url: str) -> str:
+        # Common mistake: wrapping the password in [] like:
+        # postgresql://postgres:[PASSWORD]@host:5432/db
+        # In URLs, brackets are reserved for IPv6 hosts, so normalize that first.
+        m = re.match(r"^(?P<prefix>[^:]+://[^:/?#]+):\[(?P<pw>[^\]]*)\]@(?P<rest>.+)$", database_url)
+        if m:
+            return f"{m.group('prefix')}:{quote_plus(m.group('pw'))}@{m.group('rest')}"
+
+        try:
+            split = urlsplit(database_url)
+        except ValueError:
+            return database_url
+        if not split.scheme or not split.netloc:
+            return database_url
+
+        username = split.username
+        password = split.password
+        hostname = split.hostname
+        port = split.port
+
+        if not username or password is None or not hostname:
+            return database_url
+
+        cleaned_password = password
+        if cleaned_password.startswith("[") and cleaned_password.endswith("]"):
+            cleaned_password = cleaned_password[1:-1]
+
+        encoded_password = quote_plus(cleaned_password)
+
+        netloc = f"{username}:{encoded_password}@{hostname}"
+        if port:
+            netloc = f"{netloc}:{port}"
+
+        return urlunsplit((split.scheme, netloc, split.path, split.query, split.fragment))
+
+    try:
+        _db_config = dj_database_url.parse(
             DATABASE_URL,
             conn_max_age=int(os.getenv("CONN_MAX_AGE", "60")),
             ssl_require=True,
         )
-    }
+    except dj_database_url.ParseError:
+        DATABASE_URL = _normalize_database_url(DATABASE_URL)
+        _db_config = dj_database_url.parse(
+            DATABASE_URL,
+            conn_max_age=int(os.getenv("CONN_MAX_AGE", "60")),
+            ssl_require=True,
+        )
+
+    DATABASES = {"default": _db_config}
 else:
     DATABASES = {
         'default': {
@@ -149,6 +216,11 @@ _csrf_trusted_origins_raw = os.getenv("CSRF_TRUSTED_ORIGINS", "")
 CSRF_TRUSTED_ORIGINS = [
     o.strip() for o in _csrf_trusted_origins_raw.split(",") if o.strip()
 ]
+
+if _vercel_url:
+    _vercel_origin = f"https://{_vercel_url}"
+    if _vercel_origin not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(_vercel_origin)
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field
