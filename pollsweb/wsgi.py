@@ -14,3 +14,8 @@ from django.core.wsgi import get_wsgi_application
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'pollsweb.settings')
 
 application = get_wsgi_application()
+
+# Vercel's Python runtime looks for an `app` or `handler` variable.
+# Django exposes the WSGI callable as `application`, so alias it.
+app = application
+handler = application
