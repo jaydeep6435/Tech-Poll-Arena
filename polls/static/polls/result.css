@@ -77,12 +77,9 @@ h1 {
     font-weight: 700;
     text-align: center;
     margin-bottom: 4rem;
-    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.7), 0 0 24px rgba(255, 255, 255, 0.5), 0 0 40px rgba(255, 255, 255, 0.35);
     animation: fadeInDown 0.8s ease-out;
-    background: linear-gradient(45deg, #ffffff, #f0f0f0);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: #ffffff;
 }
 
 /* Poll results list */
