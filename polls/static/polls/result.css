@@ -77,7 +77,7 @@ h1 {
     font-weight: 700;
     text-align: center;
     margin-bottom: 4rem;
-    text-shadow: 0 0 12px rgba(255, 255, 255, 0.7), 0 0 24px rgba(255, 255, 255, 0.5), 0 0 40px rgba(255, 255, 255, 0.35);
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.6), 0 0 14px rgba(255, 255, 255, 0.35);
     animation: fadeInDown 0.8s ease-out;
     color: #ffffff;
 }
