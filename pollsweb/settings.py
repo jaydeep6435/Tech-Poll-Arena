@@ -112,6 +112,8 @@ if not DATABASE_URL and _supabase_db_password:
     )
 
 if DATABASE_URL:
+    _is_postgres_url = DATABASE_URL.startswith(("postgres://", "postgresql://"))
+
     def _normalize_database_url(database_url: str) -> str:
         # Common mistake: wrapping the password in [] like:
         # postgresql://postgres:[PASSWORD]@host:5432/db
@@ -151,14 +153,15 @@ if DATABASE_URL:
         _db_config = dj_database_url.parse(
             DATABASE_URL,
             conn_max_age=int(os.getenv("CONN_MAX_AGE", "60")),
-            ssl_require=True,
+            ssl_require=_is_postgres_url,
         )
     except dj_database_url.ParseError:
         DATABASE_URL = _normalize_database_url(DATABASE_URL)
+        _is_postgres_url = DATABASE_URL.startswith(("postgres://", "postgresql://"))
         _db_config = dj_database_url.parse(
             DATABASE_URL,
             conn_max_age=int(os.getenv("CONN_MAX_AGE", "60")),
-            ssl_require=True,
+            ssl_require=_is_postgres_url,
         )
 
     DATABASES = {"default": _db_config}

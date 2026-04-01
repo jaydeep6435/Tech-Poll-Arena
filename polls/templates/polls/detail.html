@@ -147,7 +147,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ question.question_txt }} - Voting Polls</title>
+    <title>{{ question.ques_txt }} - Voting Polls</title>
     <link rel="stylesheet" type="text/css" href="{% static 'polls/details.css' %}">
 </head>
 <body>
@@ -155,7 +155,7 @@
         <form action="{% url 'polls:vote' question.id %}" method="post">
             {% csrf_token %}
             <fieldset>
-                <legend>{{ question.question_txt }}</legend>
+                <legend>{{ question.ques_txt }}</legend>
                 
                 {% if error_message %}
                     <p class="error-message">{{ error_message }}</p>
