@@ -106,27 +106,6 @@ SUPABASE_URL=https://<project-ref>.supabase.co
 SUPABASE_ANON_KEY=<anon-key>
 ```
 
----
-
-## Screenshots
-
-Use this section to show live UI previews for faster onboarding and demos.
-
-### Home Page
-
-![Home Page Screenshot](https://dummyimage.com/1200x640/111827/f9fafb&text=Tech+Poll+Arena+Home+Preview)
-
-### Voting Page
-
-![Voting Page Screenshot](https://dummyimage.com/1200x640/1f2937/f9fafb&text=Voting+Question+Preview)
-
-### Results Page
-
-![Results Page Screenshot](https://dummyimage.com/1200x640/0f172a/f8fafc&text=Live+Results+Preview)
-
-Tip: replace these placeholder images with real screenshots for production docs.
-
----
 
 ## Architecture Diagram
 
