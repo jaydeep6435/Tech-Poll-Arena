@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voting - Tech Poll Arena</title>
+    <link rel="stylesheet" type="text/css" href="/static/polls/details1.css">
+</head>
+<body>
+    <div class="container" id="poll-container">
+        <p style="text-align:center;color:#fff;font-size:1.2rem;">Loading poll...</p>
+    </div>
+    <script>
+        const questionId = window.location.pathname.split('/').filter(Boolean).pop();
+
+        async function loadPoll() {
+            try {
+                const res = await fetch('/api/questions/' + questionId);
+                if (!res.ok) {
+                    document.getElementById('poll-container').innerHTML =
+                        '<p style="text-align:center;color:#fff;font-size:1.2rem;">Poll not found.</p>' +
+                        '<div class="button-container"><a href="/" class="nav-link">Home</a></div>';
+                    return;
+                }
+                const question = await res.json();
+                renderPoll(question);
+            } catch (err) {
+                document.getElementById('poll-container').innerHTML =
+                    '<p style="text-align:center;color:#fff;font-size:1.2rem;">Error loading poll.</p>';
+            }
+        }
+
+        function renderPoll(question) {
+            let choicesHtml = question.choices.map(function(choice, i) {
+                return '<div class="choice-item">' +
+                    '<input type="radio" name="choice" id="choice' + (i+1) + '" value="' + choice.id + '">' +
+                    '<label for="choice' + (i+1) + '">' + choice.choice_txt.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</label>' +
+                    '</div>';
+            }).join('');
+
+            document.getElementById('poll-container').innerHTML =
+                '<form id="vote-form">' +
+                    '<fieldset>' +
+                        '<legend>' + question.ques_txt.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</legend>' +
+                        '<p class="error-message" id="error-msg" style="display:none"></p>' +
+                        choicesHtml +
+                    '</fieldset>' +
+                    '<div class="button-container">' +
+                        '<button type="submit" class="submit-btn">Submit Vote</button>' +
+                        '<a href="/result/' + question.id + '" class="nav-link">View Results</a>' +
+                        '<a href="/" class="nav-link">Home</a>' +
+                    '</div>' +
+                '</form>';
+
+            document.getElementById('vote-form').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const selected = document.querySelector('input[name="choice"]:checked');
+                const errorMsg = document.getElementById('error-msg');
+
+                if (!selected) {
+                    errorMsg.textContent = "You didn't select a choice.";
+                    errorMsg.style.display = 'block';
+                    return;
+                }
+
+                errorMsg.style.display = 'none';
+                try {
+                    const res = await fetch('/api/questions/' + questionId + '/vote', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ choice: selected.value })
+                    });
+                    if (res.ok) {
+                        window.location.href = '/result/' + questionId;
+                    } else {
+                        const data = await res.json();
+                        errorMsg.textContent = data.error || 'Error submitting vote.';
+                        errorMsg.style.display = 'block';
+                    }
+                } catch (err) {
+                    errorMsg.textContent = 'Error submitting vote. Please try again.';
+                    errorMsg.style.display = 'block';
+                }
+            });
+        }
+
+        loadPoll();
+    </script>
+</body>
+</html>

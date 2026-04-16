@@ -1,0 +1,12 @@
+[build]
+  publish = "public"
+
+[[redirects]]
+  from = "/poll/*"
+  to = "/poll.html"
+  status = 200
+
+[[redirects]]
+  from = "/result/*"
+  to = "/result.html"
+  status = 200

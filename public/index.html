@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="/static/polls/index.css">
+    <title>Tech Poll Arena</title>
+</head>
+<body>
+    <div class="polls-container">
+        <h1 class="app-title">Tech Poll Arena</h1>
+        <ul class="questions-list" id="questions-list">
+            <li class="question-item" style="opacity:1;transform:none"><span class="question-link">Loading polls...</span></li>
+        </ul>
+        <p class="no-polls" id="no-polls" style="display:none">No polls are available.</p>
+    </div>
+    <script>
+        async function loadQuestions() {
+            try {
+                const res = await fetch('/api/questions');
+                const questions = await res.json();
+                const list = document.getElementById('questions-list');
+                const noPolls = document.getElementById('no-polls');
+
+                if (!questions.length) {
+                    list.style.display = 'none';
+                    noPolls.style.display = 'block';
+                    return;
+                }
+
+                list.innerHTML = questions.map(function(q) {
+                    return '<li class="question-item"><a href="/poll/' + q.id + '" class="question-link">' +
+                        q.ques_txt.replace(/</g, '&lt;').replace(/>/g, '&gt;') +
+                        '</a></li>';
+                }).join('');
+            } catch (err) {
+                document.getElementById('questions-list').innerHTML =
+                    '<li class="question-item" style="opacity:1;transform:none"><span class="question-link">Error loading polls. Please try again.</span></li>';
+            }
+        }
+        loadQuestions();
+    </script>
+</body>
+</html>

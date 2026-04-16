@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results - Tech Poll Arena</title>
+    <link rel="stylesheet" type="text/css" href="/static/polls/result.css">
+</head>
+<body>
+    <div class="poll-container" id="result-container">
+        <h1>Loading results...</h1>
+    </div>
+    <script>
+        const questionId = window.location.pathname.split('/').filter(Boolean).pop();
+
+        async function loadResults() {
+            try {
+                const res = await fetch('/api/questions/' + questionId);
+                if (!res.ok) {
+                    document.getElementById('result-container').innerHTML =
+                        '<h1>Poll not found</h1><p><a href="/">Back to polls</a></p>';
+                    return;
+                }
+                const question = await res.json();
+                renderResults(question);
+            } catch (err) {
+                document.getElementById('result-container').innerHTML =
+                    '<h1>Error loading results</h1><p><a href="/">Back to polls</a></p>';
+            }
+        }
+
+        function renderResults(question) {
+            const totalVotes = question.choices.reduce(function(sum, c) { return sum + c.votes; }, 0);
+
+            let choicesHtml = question.choices.map(function(choice) {
+                return '<li data-choice="' + choice.choice_txt.replace(/"/g, '&quot;') + '" data-votes="' + choice.votes + ' vote' + (choice.votes !== 1 ? 's' : '') + '"></li>';
+            }).join('');
+
+            document.getElementById('result-container').innerHTML =
+                '<h1>' + question.ques_txt.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</h1>' +
+                '<ul>' + choicesHtml + '</ul>' +
+                '<p><a href="/poll/' + question.id + '">Vote on this poll</a></p>' +
+                '<p><a href="/">Back to all polls</a></p>';
+
+            // Add vote bars with animation
+            const items = document.querySelectorAll('li');
+            items.forEach(function(li) {
+                const votesText = li.getAttribute('data-votes');
+                const votes = parseInt(votesText);
+                const percentage = totalVotes > 0 ? Math.round((votes / totalVotes) * 100) : 0;
+
+                const bar = document.createElement('div');
+                bar.className = 'vote-bar';
+                bar.style.setProperty('--bar-width', percentage + '%');
+                li.appendChild(bar);
+            });
+        }
+
+        loadResults();
+    </script>
+</body>
+</html>
